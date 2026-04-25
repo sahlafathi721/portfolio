@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a class="logo" href="index.html">My Portfolio</a>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTACT CONTENT -->
+  <div class="page-content">
+
+    <h2>Contact Me</h2>
+    <p>Have a question or want to connect? Fill out the form below.</p>
+
+    <form>
+      <input type="text"  id="name"    placeholder="Your Name"  oninput="hideMessage()" />
+      <input type="email" id="email"   placeholder="Your Email"   oninput="hideMessage()" />
+      <input type="text"  id="subject" placeholder="Subject"  oninput="hideMessage()" />
+      <textarea           id="message" placeholder="Your Message"  oninput="hideMessage()"></textarea>
+      <button type="button" onclick="sendMessage()">Send Message</button>
+    </form>
+
+    <div id="successMessage">
+      ✅ Thank you! Your message has been received.
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Sahla MMF · Information Technology & Management</p>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    function sendMessage() {
+      var name    = document.getElementById("name").value;
+      var email   = document.getElementById("email").value;
+      var subject = document.getElementById("subject").value;
+      var message = document.getElementById("message").value;
+
+      if (name == "" || email == "" || subject == "" || message == "") {
+        alert("Please fill in your name, email, subject, and message.");
+        return;
+      }
+
+      document.getElementById("successMessage").style.display = "block";
+
+      document.getElementById("name").value    = "";
+      document.getElementById("email").value   = "";
+      document.getElementById("subject").value = "";
+      document.getElementById("message").value = "";
+    }
+   
+    function hideMessage() {
+  document.getElementById("successMessage").style.display = "none";
+  }
+    
+  </script>
+
+</body>
+</html>
